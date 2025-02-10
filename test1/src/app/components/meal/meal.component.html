@@ -1,0 +1,56 @@
+<h2 class="bg-clip-text via-[#ca1023c4] to-[#c90519]">Learn, Cook, Eat Your Food</h2>
+
+
+<div>
+    <form class="max-w-sm mx-auto block sm:hidden">
+        <select id="Meals" (change)="onCategoryChange($event)"
+            class="bg-gray-50 border border-yellow-900 text-yellow-800 text-sm rounded-lg focus:ring-yellow-900 focus:border-yellow-900 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+            @if (categories) {
+            @for (c of categories; track $index) {
+            <option selected>{{c.strCategory}}</option>
+            }
+            }
+        </select>
+    </form>
+</div>
+
+
+
+<ul
+    class="sm:flex hidden mt-8 flex-wrap gap-4  font-medium text-center text-yellow-800  border-gray-200 dark:border-gray-700 dark:text-gray-400 ">
+    @if (categories) {
+    <li [routerLink]="['/category/all']"
+        class="px-4 py-2  border transition-all hover:shadow-xl shadow duration-300 rounded-full focus:bg-yellow-900 focus:text-white hover:text-yellow-800 hover:bg-gray-50 dark:hover:bg-gray-800 dark:hover:text-gray-300  active">
+        All</li>
+    @for (categore of categories; track $index) {
+    <li [routerLink]="['/category',categore.strCategory]"
+        class="px-4 py-2  border transition-all hover:shadow-xl shadow duration-300 rounded-full focus:bg-yellow-900 focus:text-white hover:text-yellow-800 hover:bg-gray-50 dark:hover:bg-gray-800 dark:hover:text-gray-300 active">
+        {{categore.strCategory}}</li>
+    }
+    }
+</ul>
+
+<div class="meals mt-24 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-20">
+    @if (meals) {
+    @for (m of meals; track $index) {
+    <div
+        class="meal text-center bg-white hover:shadow-xl group hover:scale-105 duration-300 transition-all p-12 pb-4 rounded-[35px]">
+        <img [src]="m.strMealThumb" alt=""
+            class="w-full group-hover:rotate-[360deg] duration-700 transition-all rounded-full -translate-y-20 drop-shadow-xl shadow-2xl">
+        <h3 class="font-semibold -mt-12 font-Pacifico text-xl">{{getFirstToWords(m.strMeal)}}</h3>
+        <!-- <h5 class="flex justify-center items-center gap-2 text-emerald-600 ">
+            <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zM4 12c0-.899.156-1.762.431-2.569L6 11l2 2v2l2 2 1 1v1.931C7.061 19.436 4 16.072 4 12zm14.33 4.873C17.677 16.347 16.687 16 16 16v-1a2 2 0 0 0-2-2h-4v-3a2 2 0 0 0 2-2V7h1a2 2 0 0 0 2-2v-.411C17.928 5.778 20 8.65 20 12a7.947 7.947 0 0 1-1.67 4.873z">
+                </path>
+            </svg>
+            {{m.strArea}}
+        </h5> -->
+        <button type="button"
+            class="text-white bg-[#21BA75] mt-4  hover:bg-emerald-600 font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300  px-8 py-2 rounded-full">View
+            Recipe</button>
+    </div>
+    }
+    }
+</div>
